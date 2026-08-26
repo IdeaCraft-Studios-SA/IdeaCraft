@@ -4,43 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found | IdeaCraft</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23059669'/%3E%3Cpath d='M12 4.2 13.9 10.1 19.8 12l-5.9 1.9L12 19.8l-1.9-5.9L4.2 12l5.9-1.9L12 4.2Z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .error-page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-    }
-    .error-number {
-      font-family: 'Syne', sans-serif;
-      font-size: 8rem;
-      font-weight: 800;
-      line-height: 1;
-      background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      margin-bottom: 1rem;
-    }
-  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ideacraft-theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        );
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <div class="error-page">
-    <div>
-      <div class="error-number">404</div>
-      <h2>Page not found.</h2>
-      <p style="margin: 1rem 0 2rem;">This page doesn't exist — but your brand could.</p>
-      <a href="/" class="btn btn-primary btn-lg">← Back to Home</a>
+  <div class="site-bg" aria-hidden="true">
+    <span class="glow-1"></span>
+    <span class="glow-2"></span>
+  </div>
+  <div class="slim-page">
+    <div class="slim-card">
+      <div class="slim-mark">404</div>
+      <h1>This page doesn't exist.</h1>
+      <p>The link may be old, or slightly mistyped. Everything worth seeing is back on the home page.</p>
+      <a href="/" class="btn btn-primary btn-lg">Back to home</a>
     </div>
   </div>
-  <script>
-    const saved = localStorage.getItem('ideacraft-theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
-  </script>
 </body>
 </html>

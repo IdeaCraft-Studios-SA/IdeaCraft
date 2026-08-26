@@ -1,168 +1,90 @@
-/* IdeaCraft — main.js */
+/* IdeaCraft — main.js
+   No third-party services: everything here runs in the browser. */
 
-// ── Theme Toggle ──────────────────────────────────────────────
-const html = document.documentElement;
+const root = document.documentElement;
+
+// ── Theme ─────────────────────────────────────────────────────
 const themeToggle = document.getElementById('themeToggle');
 
 function setTheme(theme) {
-  html.setAttribute('data-theme', theme);
-  localStorage.setItem('ideacraft-theme', theme);
-  themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
-  const logoSrc = theme === 'dark' ? 'images/logo_ts_dark.png' : 'images/logo_ts_light.png';
-  document.querySelectorAll('.site-logo').forEach(img => img.src = logoSrc);
+  root.setAttribute('data-theme', theme);
+  try { localStorage.setItem('ideacraft-theme', theme); } catch (e) {}
 }
 
-// Load saved theme or system preference
-const saved = localStorage.getItem('ideacraft-theme');
-if (saved) {
-  setTheme(saved);
-} else {
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  setTheme(prefersDark ? 'dark' : 'light');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
 }
 
-themeToggle.addEventListener('click', () => {
-  const current = html.getAttribute('data-theme');
-  setTheme(current === 'dark' ? 'light' : 'dark');
-});
-
-// ── Sticky Nav ────────────────────────────────────────────────
+// ── Sticky nav ────────────────────────────────────────────────
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive: true });
+if (nav) {
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 
-// ── Mobile Nav ────────────────────────────────────────────────
-const navToggle  = document.getElementById('navToggle');
-const navMobile  = document.getElementById('navMobile');
-const navClose   = document.getElementById('navClose');
-
-navToggle.addEventListener('click', () => navMobile.classList.add('open'));
-navClose.addEventListener('click',  () => navMobile.classList.remove('open'));
+// ── Mobile nav ────────────────────────────────────────────────
+const navToggle = document.getElementById('navToggle');
+const navMobile = document.getElementById('navMobile');
+const navClose  = document.getElementById('navClose');
 
 function closeMobileNav() {
-  navMobile.classList.remove('open');
+  if (navMobile) navMobile.classList.remove('open');
+  document.body.style.overflow = '';
 }
-window.closeMobileNav = closeMobileNav;
 
-// Close on outside click
-navMobile.addEventListener('click', (e) => {
-  if (e.target === navMobile) closeMobileNav();
-});
+if (navToggle && navMobile) {
+  navToggle.addEventListener('click', () => {
+    navMobile.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+  navMobile.addEventListener('click', (e) => {
+    if (e.target === navMobile) closeMobileNav();
+  });
+  navMobile.querySelectorAll('[data-nav-close]').forEach(a =>
+    a.addEventListener('click', closeMobileNav));
+}
+if (navClose) navClose.addEventListener('click', closeMobileNav);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobileNav(); });
 
-// ── Scroll Reveal ─────────────────────────────────────────────
+// ── Scroll reveal ─────────────────────────────────────────────
 const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-
-revealEls.forEach(el => revealObserver.observe(el));
-
-// ── Portfolio Filter ──────────────────────────────────────────
-const filterBtns = document.querySelectorAll('.filter-btn');
-const portfolioItems = document.querySelectorAll('.portfolio-item');
-
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    const filter = btn.dataset.filter;
-    portfolioItems.forEach(item => {
-      const match = filter === 'all' || item.dataset.category === filter;
-      item.style.opacity    = match ? '1' : '0.2';
-      item.style.transform  = match ? 'scale(1)' : 'scale(0.97)';
-      item.style.transition = 'opacity 0.3s, transform 0.3s';
-      item.style.pointerEvents = match ? 'auto' : 'none';
-    });
-  });
-});
-
-// ── Form — Google Apps Script submission ──────────────────────
-// 1) After you deploy the automation engine (see automation/SETUP-GUIDE.md),
-//    paste your Web App "/exec" URL below.
-// 2) Set SHARED_SECRET to the SAME value as CONFIG.SHARED_SECRET in 01_Config.gs.
-const SCRIPT_URL    = 'https://script.google.com/macros/s/AKfycbyCyZxK_SJgqL_bFL9h93yamzUNSi5IixLuIf7FNZxM2IM3pW-BTFmPi570SalG2ojfRg/exec';
-const SHARED_SECRET = 'CHANGE-ME-to-a-long-random-string-2026';
-
-const contactForm = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
-const formSubmitBtn = document.getElementById('formSubmitBtn');
-
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const required = contactForm.querySelectorAll('[required]');
-    let valid = true;
-    required.forEach(field => {
-      if (!field.value.trim()) {
-        field.style.borderColor = '#EF4444';
-        valid = false;
-      } else {
-        field.style.borderColor = '';
+if (revealEls.length) {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
       }
     });
-    if (!valid) return;
-
-    formSubmitBtn.disabled = true;
-    formSubmitBtn.textContent = 'Sending…';
-
-    const data = {
-      name:     contactForm.querySelector('#name').value,
-      business: contactForm.querySelector('#business').value,
-      email:    contactForm.querySelector('#email').value,
-      phone:    contactForm.querySelector('#phone').value,
-      service:  contactForm.querySelector('#service').value,
-      message:  contactForm.querySelector('#message').value,
-      secret:   SHARED_SECRET,
-    };
-
-    try {
-      await fetch(SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      contactForm.style.display = 'none';
-      if (formSuccess) formSuccess.style.display = 'block';
-    } catch {
-      formSubmitBtn.disabled = false;
-      formSubmitBtn.textContent = 'Send Enquiry →';
-      alert('Something went wrong. Please email us directly or try again.');
-    }
-  });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
 }
 
-// ── Scroll progress bar ──────────────────────────────────────
+// ── Scroll progress ───────────────────────────────────────────
 const scrollProgress = document.getElementById('scrollProgress');
 if (scrollProgress) {
   const updateProgress = () => {
-    const h = document.documentElement;
-    const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
-    scrollProgress.style.width = (scrolled * 100) + '%';
+    const max = root.scrollHeight - root.clientHeight;
+    scrollProgress.style.width = (max > 0 ? (root.scrollTop / max) * 100 : 0) + '%';
   };
   window.addEventListener('scroll', updateProgress, { passive: true });
   updateProgress();
 }
 
-// ── Animated stat counters ───────────────────────────────────
+// ── Counters ──────────────────────────────────────────────────
 const counters = document.querySelectorAll('[data-count]');
 if (counters.length) {
   const runCounter = (el) => {
     const target = parseFloat(el.dataset.count);
     const suffix = el.dataset.suffix || '';
-    const dur = 1400;
+    const duration = 1200;
     const start = performance.now();
     const tick = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = Math.round(eased * target) + suffix;
       if (p < 1) requestAnimationFrame(tick);
     };
@@ -179,17 +101,71 @@ if (counters.length) {
   counters.forEach(el => counterObserver.observe(el));
 }
 
-// ── Cursor spotlight on cards ────────────────────────────────
-const spotlightCards = document.querySelectorAll('.service-card, .package-card:not(.package-custom), .process-step');
-spotlightCards.forEach(card => {
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+// ── FAQ — one open at a time ──────────────────────────────────
+const faqItems = document.querySelectorAll('.faq details');
+faqItems.forEach(item => {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    faqItems.forEach(other => { if (other !== item) other.open = false; });
   });
 });
 
-// ── Active nav link on scroll ────────────────────────────────
+// ── Package buttons preselect the form ────────────────────────
+const packageSelect = document.getElementById('package');
+document.querySelectorAll('[data-package]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    if (!packageSelect) return;
+    const key = btn.dataset.package;
+    const match = [...packageSelect.options].find(o =>
+      (key === 'vow-suite'  && o.value.includes('Vow Suite')) ||
+      (key === 'launchpad'  && o.value.includes('Launchpad')) ||
+      (key === 'tailored'   && o.value.includes('Tailored'))
+    );
+    if (match) packageSelect.value = match.value;
+  });
+});
+
+// ── Contact form — composes an email, no backend ──────────────
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let valid = true;
+    contactForm.querySelectorAll('[required]').forEach(field => {
+      const ok = field.value.trim() !== '' &&
+                 (field.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field.value));
+      field.closest('.form-group').classList.toggle('invalid', !ok);
+      if (!ok && valid) { field.focus(); valid = false; }
+    });
+    if (!valid) return;
+
+    const get = (id) => (document.getElementById(id).value || '').trim();
+    const subject = `Project enquiry — ${get('package')}`;
+    const body = [
+      `Name: ${get('name')}`,
+      `Business / partner: ${get('org') || '—'}`,
+      `Email: ${get('email')}`,
+      `WhatsApp / phone: ${get('phone') || '—'}`,
+      `Package: ${get('package')}`,
+      `Needs to be live: ${get('date') || '—'}`,
+      '',
+      'About the project:',
+      get('message'),
+    ].join('\n');
+
+    window.location.href = 'mailto:ideacraftmain@gmail.com' +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  });
+
+  contactForm.querySelectorAll('input, select, textarea').forEach(field => {
+    field.addEventListener('input', () =>
+      field.closest('.form-group').classList.remove('invalid'));
+  });
+}
+
+// ── Active nav link ───────────────────────────────────────────
 const navLinkEls = document.querySelectorAll('.nav-links a');
 const sections = [...navLinkEls]
   .map(a => document.querySelector(a.getAttribute('href')))
@@ -198,35 +174,14 @@ if (sections.length) {
   const spyObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const id = entry.target.id;
         navLinkEls.forEach(a =>
-          a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+          a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
       }
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => spyObserver.observe(s));
 }
 
-// ── Magnetic primary buttons ─────────────────────────────────
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  document.querySelectorAll('.btn-primary').forEach(btn => {
-    btn.addEventListener('pointermove', (e) => {
-      const r = btn.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) * 0.18;
-      const y = (e.clientY - r.top - r.height / 2) * 0.3;
-      btn.style.transform = `translate(${x}px, ${y}px)`;
-    });
-    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-  });
-}
-
-// ── Smooth scroll for anchor links ───────────────────────────
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', (e) => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
+// ── Footer year ───────────────────────────────────────────────
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();

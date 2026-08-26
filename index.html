@@ -3,48 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IdeaCraft | Brand Design for Startups</title>
-  <meta name="description" content="IdeaCraft delivers premium graphic design for South African startups — logos, websites, social media content, and complete brand packages. From R2,500.">
-  <meta property="og:title" content="IdeaCraft | Brand Design for Startups">
-  <meta property="og:description" content="Complete brand packages for startups. Logos, websites, social media, print. Starting at R2,500.">
+  <title>IdeaCraft | Beautiful Websites, Made Yours</title>
+  <meta name="description" content="IdeaCraft builds refined website templates and tailors them to you — wedding sites from R2,500 and business landing pages from R4,500. Live in days, not months.">
+  <meta name="theme-color" content="#059669">
+  <meta property="og:title" content="IdeaCraft | Beautiful Websites, Made Yours">
+  <meta property="og:description" content="Crafted website templates, customised to your name, your colours, your story. Wedding sites from R2,500. Business landing pages from R4,500.">
   <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23059669'/%3E%3Cpath d='M12 4.2 13.9 10.1 19.8 12l-5.9 1.9L12 19.8l-1.9-5.9L4.2 12l5.9-1.9L12 4.2Z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Apply saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var saved = localStorage.getItem('ideacraft-theme');
+        document.documentElement.setAttribute(
+          'data-theme',
+          saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        );
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
 
-  <!-- Scroll progress -->
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Ambient aurora background canvas -->
   <div class="site-bg" aria-hidden="true">
-    <span class="aurora aurora-1"></span>
-    <span class="aurora aurora-2"></span>
-    <span class="aurora aurora-3"></span>
-    <span class="site-bg-grid"></span>
+    <span class="glow-1"></span>
+    <span class="glow-2"></span>
   </div>
-
-  <!-- Grain texture overlay -->
-  <div class="grain" aria-hidden="true"></div>
 
   <!-- ── Navigation ── -->
   <nav class="nav" id="nav">
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <img src="images/logo_ts_dark.png" alt="IdeaCraft" class="site-logo" id="siteLogo">
+    <div class="nav-inner">
+      <a href="#" class="wordmark" aria-label="IdeaCraft home">
+        <span class="wordmark-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2L12 2.5Z"/>
+          </svg>
+        </span>
+        <span class="wordmark-text">Idea<em>Craft</em></span>
       </a>
       <ul class="nav-links">
-        <li><a href="#services">Services</a></li>
         <li><a href="#packages">Packages</a></li>
-        <li><a href="#process">Process</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#templates">Templates</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
-        <a href="#contact" class="btn btn-primary">Get a Quote</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"></circle>
+            <path d="M12 2.4v2.2M12 19.4v2.2M4.2 12H2M22 12h-2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary">Start a Project</a>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu">
           <span></span><span></span><span></span>
         </button>
@@ -52,372 +72,448 @@
     </div>
   </nav>
 
-  <!-- Mobile Nav Overlay -->
   <div class="nav-mobile" id="navMobile">
-    <button class="nav-mobile-close" id="navClose" aria-label="Close menu">✕</button>
-    <a href="#services"  onclick="closeMobileNav()">Services</a>
-    <a href="#packages"  onclick="closeMobileNav()">Packages</a>
-    <a href="#process"   onclick="closeMobileNav()">Process</a>
-    <a href="#portfolio" onclick="closeMobileNav()">Portfolio</a>
-    <a href="#contact"   onclick="closeMobileNav()">Contact</a>
-    <a href="#contact" class="btn btn-primary btn-lg" onclick="closeMobileNav()">Get a Quote</a>
+    <button class="nav-mobile-close" id="navClose" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+    <a href="#packages"  data-nav-close>Packages</a>
+    <a href="#templates" data-nav-close>Templates</a>
+    <a href="#process"   data-nav-close>How It Works</a>
+    <a href="#faq"       data-nav-close>FAQ</a>
+    <a href="#contact"   data-nav-close>Contact</a>
+    <a href="#contact" class="btn btn-primary btn-lg" data-nav-close>Start a Project</a>
   </div>
 
   <main>
 
     <!-- ── Hero ── -->
     <section class="hero" id="home">
-      <div class="hero-bg">
-        <div class="hero-grid"></div>
-        <div class="hero-orb hero-orb-1"></div>
-        <div class="hero-orb hero-orb-2"></div>
-      </div>
       <div class="container">
-        <div class="hero-content">
+        <div class="hero-inner">
           <div class="hero-badge anim-in" style="--d: 0s">
             <span class="hero-badge-dot"></span>
-            Now accepting new clients — South Africa
+            Taking on new projects — South Africa &amp; worldwide
           </div>
           <h1>
-            <span class="anim-in" style="--d: .08s">We Build</span>
-            <span class="anim-in" style="--d: .18s">Brands That</span>
-            <span class="gradient-text anim-in" style="--d: .28s">Get Noticed.</span>
+            <span class="line anim-in" style="--d: .08s">Beautiful websites,</span>
+            <span class="line italic accent anim-in" style="--d: .2s">made yours.</span>
           </h1>
-          <p class="anim-in" style="--d: .4s">
-            IdeaCraft is a full-service brand design studio for startups and
-            growing South African businesses. Logos, websites, social media —
-            everything you need to launch and scale.
+          <p class="hero-lead anim-in" style="--d: .34s">
+            We craft a small collection of genuinely lovely website templates,
+            then tailor one to your name, your colours and your story. All the
+            polish of a bespoke build — at a fraction of the price, and live in days.
           </p>
-          <div class="hero-ctas anim-in" style="--d: .5s">
-            <a href="#packages" class="btn btn-primary btn-lg">View Packages</a>
-            <a href="#portfolio" class="btn btn-outline btn-lg">See Our Work ↓</a>
+          <div class="hero-ctas anim-in" style="--d: .44s">
+            <a href="#packages" class="btn btn-primary btn-lg">See the Packages</a>
+            <a href="#templates" class="btn btn-outline btn-lg">Browse Templates</a>
           </div>
-          <div class="hero-stats anim-in" style="--d: .6s">
-            <div>
-              <div class="hero-stat-num" data-count="50" data-suffix="+">0</div>
-              <div class="hero-stat-label">Brands Launched</div>
+          <div class="hero-facts anim-in" style="--d: .56s">
+            <div class="hero-fact">
+              <div class="hero-fact-num">R2,500</div>
+              <div class="hero-fact-label">Starting from</div>
             </div>
-            <div>
-              <div class="hero-stat-num">5★</div>
-              <div class="hero-stat-label">Client Rating</div>
+            <div class="hero-fact">
+              <div class="hero-fact-num" data-count="7" data-suffix=" days">0</div>
+              <div class="hero-fact-label">Typical turnaround</div>
             </div>
-            <div>
-              <div class="hero-stat-num" data-count="72" data-suffix="h">0</div>
-              <div class="hero-stat-label">Avg First Draft</div>
+            <div class="hero-fact">
+              <div class="hero-fact-num" data-count="100" data-suffix="%">0</div>
+              <div class="hero-fact-label">Yours to keep</div>
             </div>
-            <div>
-              <div class="hero-stat-num">R2.5k</div>
-              <div class="hero-stat-label">Packages From</div>
+            <div class="hero-fact">
+              <div class="hero-fact-num">1 Year</div>
+              <div class="hero-fact-label">Hosting &amp; domain included</div>
             </div>
-          </div>
-        </div>
-        <div class="hero-scroll-cue anim-in" style="--d: .8s" aria-hidden="true">
-          <span></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Marquee ── -->
-    <div class="marquee-section" aria-hidden="true">
-      <div class="marquee-track" id="marqueeTrack">
-        <span>LOGO DESIGN</span><span class="sep">•</span>
-        <span>WEBSITE DESIGN</span><span class="sep">•</span>
-        <span>SOCIAL MEDIA</span><span class="sep">•</span>
-        <span>BUSINESS CARDS</span><span class="sep">•</span>
-        <span>FLYERS</span><span class="sep">•</span>
-        <span>BRAND IDENTITY</span><span class="sep">•</span>
-        <span>MARKETING GUIDES</span><span class="sep">•</span>
-        <span>YOUTUBE BANNERS</span><span class="sep">•</span>
-        <span>FACEBOOK CONTENT</span><span class="sep">•</span>
-        <span>TIKTOK CONTENT</span><span class="sep">•</span>
-        <!-- duplicate for seamless loop -->
-        <span>LOGO DESIGN</span><span class="sep">•</span>
-        <span>WEBSITE DESIGN</span><span class="sep">•</span>
-        <span>SOCIAL MEDIA</span><span class="sep">•</span>
-        <span>BUSINESS CARDS</span><span class="sep">•</span>
-        <span>FLYERS</span><span class="sep">•</span>
-        <span>BRAND IDENTITY</span><span class="sep">•</span>
-        <span>MARKETING GUIDES</span><span class="sep">•</span>
-        <span>YOUTUBE BANNERS</span><span class="sep">•</span>
-        <span>FACEBOOK CONTENT</span><span class="sep">•</span>
-        <span>TIKTOK CONTENT</span><span class="sep">•</span>
-      </div>
-    </div>
-
-    <!-- ── Services ── -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-label">What We Do</div>
-          <h2>Every tool your brand needs,<br>in one studio.</h2>
-          <p>From your first logo to a full digital presence — we handle it all so you can focus on running your business.</p>
-        </div>
-        <div class="services-grid">
-          <div class="service-card reveal reveal-delay-1">
-            <div class="service-icon">🎨</div>
-            <h3>Logo Design</h3>
-            <p>Multiple unique logo concepts with colour variations, black & white versions, and full file pack (AI, PNG, SVG, PDF).</p>
-          </div>
-          <div class="service-card reveal reveal-delay-2">
-            <div class="service-icon">🌐</div>
-            <h3>Website Design</h3>
-            <p>Sleek, mobile-first landing pages and multi-page websites built to convert visitors into customers.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-3">
-            <div class="service-icon">📱</div>
-            <h3>Social Media Content</h3>
-            <p>Branded posts, stories, reels, and banners for Facebook, Instagram, TikTok, and YouTube — ready to post.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-1">
-            <div class="service-icon">🖨️</div>
-            <h3>Flyers & Print</h3>
-            <p>Eye-catching flyers, posters, and print materials in both digital and print-ready formats.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-2">
-            <div class="service-icon">💼</div>
-            <h3>Business Cards</h3>
-            <p>Professional business card designs with multiple layout options. Print-ready files included.</p>
-          </div>
-          <div class="service-card reveal reveal-delay-3">
-            <div class="service-icon">📚</div>
-            <h3>Marketing Guides</h3>
-            <p>Step-by-step PDF guides for WhatsApp Business, Instagram, Facebook, TikTok, and Canva — set up done right.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ── Packages ── -->
-    <section class="section section-alt" id="packages">
+    <section class="section section-deep" id="packages">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-label">Pricing</div>
-          <h2>Packages built for<br>every stage of growth.</h2>
-          <p>Transparent pricing. No hidden costs. All packages include source files and unlimited revisions within scope.</p>
-        </div>
-        <div class="packages-grid">
-
-          <!-- Starter -->
-          <div class="package-card reveal reveal-delay-1">
-            <div class="package-name">Starter</div>
-            <div class="package-price">R2,500</div>
-            <p class="package-desc">Perfect for launching your brand identity from scratch.</p>
-            <hr class="package-divider">
-            <ul class="package-features">
-              <li>2x Logo variances (full file pack)</li>
-              <li>3x Business Card designs</li>
-              <li>3x Flyer designs</li>
-              <li>1x Facebook Banner</li>
-              <li>1x Instagram Banner</li>
-              <li>Source files included</li>
-              <li>2 rounds of revisions</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline">Get Started</a>
-          </div>
-
-          <!-- Gold Startup — Featured -->
-          <div class="package-card featured reveal reveal-delay-2">
-            <span class="package-badge">Most Popular</span>
-            <div class="package-name">Gold Startup</div>
-            <div class="package-price">R6,500</div>
-            <p class="package-desc">The complete startup launch kit — brand, web, and social.</p>
-            <hr class="package-divider">
-            <ul class="package-features">
-              <li>1x Landing Page Website</li>
-              <li>3x Logo variances (full file pack)</li>
-              <li>3x Facebook Banners</li>
-              <li>3x YouTube Banners</li>
-              <li>3x Business Card designs</li>
-              <li>3x Flyer designs</li>
-              <li>WhatsApp Business setup guide (PDF)</li>
-              <li>Instagram guide + 5 videos + 10 posts</li>
-              <li>Facebook guide + 5 videos + 10 posts</li>
-              <li>TikTok guide + 5 videos + 10 posts</li>
-              <li>Canva usage guide (PDF)</li>
-              <li>Unlimited revisions (within scope)</li>
-            </ul>
-            <a href="#contact" class="btn btn-primary">Get Started</a>
-          </div>
-
-          <!-- Platinum Launch -->
-          <div class="package-card reveal reveal-delay-3">
-            <div class="package-name">Platinum Launch</div>
-            <div class="package-price">R11,500</div>
-            <p class="package-desc">The full studio treatment for brands that mean business.</p>
-            <hr class="package-divider">
-            <ul class="package-features">
-              <li>Everything in Gold Startup</li>
-              <li>5-page Website (not just landing page)</li>
-              <li>Brand Style Guide PDF</li>
-              <li>Custom Email Signature design</li>
-              <li>1 month social content (20x posts/platform)</li>
-              <li>Priority turnaround</li>
-              <li>30-day post-delivery support</li>
-            </ul>
-            <a href="#contact" class="btn btn-outline">Get Started</a>
-          </div>
-
+        <div class="section-head centered reveal">
+          <div class="eyebrow">Packages</div>
+          <h2>Two templates. Endlessly yours.</h2>
+          <p>
+            One flat price, no retainers, no surprises. Pick the template that
+            fits the moment — we handle the rest, from your first colour choice
+            to the day it goes live.
+          </p>
         </div>
 
-        <!-- Scale-Up row -->
-        <div style="margin-top: 1.5rem;">
-          <div class="packages-grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
+        <div class="packages">
 
-            <!-- Social Boost -->
-            <div class="package-card reveal reveal-delay-1">
-              <div class="package-name">Social Boost</div>
-              <div class="package-price">R2,000 <span>/ month</span></div>
-              <p class="package-desc">Monthly content to keep your socials active and on-brand.</p>
-              <hr class="package-divider">
-              <ul class="package-features">
-                <li>20x Facebook posts + 5 videos</li>
-                <li>20x Instagram posts + 5 videos</li>
-                <li>20x TikTok posts</li>
-                <li>All content sized per platform</li>
-                <li>Captions included</li>
-              </ul>
-              <a href="#contact" class="btn btn-outline">Enquire</a>
+          <!-- Package 1 — Wedding -->
+          <article class="package reveal reveal-1">
+            <span class="package-flag">Most Loved</span>
+            <div class="package-kicker">Package One</div>
+            <h3>The Vow Suite</h3>
+            <p class="package-tagline">
+              A modern, elegant home for your dream day — and a quiet little
+              command centre to keep the madness under control.
+            </p>
+            <div class="package-price">
+              <span class="amount">R2,500</span>
+              <span class="note">once-off · all in</span>
             </div>
 
-            <!-- Brand Refresh -->
-            <div class="package-card reveal reveal-delay-2">
-              <div class="package-name">Brand Refresh</div>
-              <div class="package-price">R3,800</div>
-              <p class="package-desc">Give your existing brand a modern, professional update.</p>
-              <hr class="package-divider">
-              <ul class="package-features">
-                <li>New logo (3 variances)</li>
-                <li>Updated brand colours + typography</li>
-                <li>New social media banner set</li>
-                <li>Business card redesign</li>
-                <li>Full file handover</li>
+            <div class="package-group">
+              <h4>What's included</h4>
+              <ul class="feature-list">
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>An elegant promotional site</strong> — your story, the venue, the schedule, travel notes and a gallery that grows with you.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Live RSVP tracker</strong> — guests reply online, you watch the numbers, meal choices and plus-ones land in one tidy list.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Planning to-do list</strong> — a shared checklist with due dates, so nothing gets remembered at 2am.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Dreamboard</strong> — a private mood board for florals, dresses, table settings and every screenshot you've been hoarding.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Digital invitation</strong> — a designed invite for WhatsApp and email that links straight through to your RSVP.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>A domain that screams "I do"</strong> — something like <em>sarah-and-james.co.za</em>, registered and pointed for you.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Gift &amp; registry corner</strong> — bank details or a wishlist link, handled gracefully.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Countdown &amp; day-of details</strong> — dress code, directions and timings, on every phone in the room.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Hosting &amp; support for a full year</strong>, then it's yours to renew or archive as a keepsake.</span>
+                </li>
               </ul>
-              <a href="#contact" class="btn btn-outline">Enquire</a>
             </div>
 
-            <!-- Custom -->
-            <div class="package-card package-custom reveal reveal-delay-3">
-              <div class="package-name">Custom Package</div>
-              <div class="package-price">Your Budget</div>
-              <p>Need something specific? We'll build a package around exactly what your business needs — nothing more, nothing less.</p>
-              <hr class="package-divider">
-              <ul class="package-features">
-                <li>Mix and match any service</li>
-                <li>Scale up or down anytime</li>
-                <li>Free 15-min discovery call</li>
-                <li>No obligation quote</li>
+            <div class="package-group">
+              <h4>You customise</h4>
+              <ul class="feature-list">
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Your palette and fonts — sage &amp; ivory, black tie, dusty rose, whatever you're dreaming in.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Your own RSVP questions — dietary needs, song requests, shuttle seats, sleepovers.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Which sections appear, and in what order — trim it down or open it right up.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Your photos, your words, your monogram on the invitation.</span>
+                </li>
               </ul>
-              <a href="#contact" class="btn">Get a Free Quote →</a>
             </div>
 
+            <a href="#contact" class="btn btn-primary btn-block" data-package="vow-suite">Claim the Vow Suite</a>
+          </article>
+
+          <!-- Package 2 — Business -->
+          <article class="package reveal reveal-2">
+            <div class="package-kicker">Package Two</div>
+            <h3>The Launchpad</h3>
+            <p class="package-tagline">
+              Everything a small business needs to look established online —
+              a landing page that earns trust, plus the brand pieces around it.
+            </p>
+            <div class="package-price">
+              <span class="amount">R4,500</span>
+              <span class="note">once-off · all in</span>
+            </div>
+
+            <div class="package-group">
+              <h4>What's included</h4>
+              <ul class="feature-list">
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>A conversion-focused landing page</strong> — hero, services, proof, pricing and a call to action that actually gets clicked.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>A logo</strong> — designed for you, delivered in every format you'll ever be asked for (SVG, PNG, PDF), light and dark versions included.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>A launch announcement post</strong> — one polished social graphic and caption to tell the world you're open.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Enquiry form</strong> that lands straight in your inbox, plus one-tap WhatsApp and call buttons.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Your own domain</strong> and business email address — registered, configured, working on day one.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Google Business Profile setup</strong> so you show up on Maps when someone searches nearby.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Search &amp; speed groundwork</strong> — meta tags, sensible headings, compressed images, mobile-first from the ground up.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>A one-page brand sheet</strong> — your colours, fonts and logo rules, so everything you make later still matches.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span><strong>Hosting, SSL and support for a full year</strong>, plus a walkthrough call on handover.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="package-group">
+              <h4>You customise</h4>
+              <ul class="feature-list">
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Your palette, fonts and overall mood — quiet and premium, or bold and loud.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Section mix — add a menu, a price list, a team row, a gallery or a testimonial wall.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Your enquiry form fields — quote requests, bookings, callbacks, whatever you need to know.</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Two rounds of revisions on the logo, and two on the page, before we ship.</span>
+                </li>
+              </ul>
+            </div>
+
+            <a href="#contact" class="btn btn-outline btn-block" data-package="launchpad">Book the Launchpad</a>
+          </article>
+
+          <!-- Custom -->
+          <article class="package package-custom reveal reveal-3">
+            <div class="package-kicker">Something Else</div>
+            <h3>Tailored</h3>
+            <p class="package-tagline">
+              Not a wedding, not quite a landing page? Tell us what the occasion
+              is and we'll quote it honestly.
+            </p>
+            <div class="package-price">
+              <span class="amount">Let's talk</span>
+              <span class="note">free 15-min call</span>
+            </div>
+            <div class="package-group">
+              <h4>Often asked for</h4>
+              <ul class="feature-list">
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Events, birthdays, launches and celebrations of every kind</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Extra pages layered onto the Launchpad</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Online bookings, payments or a small shop</span>
+                </li>
+                <li>
+                  <span class="tick" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6.3 4.4 9.2 10.5 3"/></svg></span>
+                  <span>Ongoing care — edits, updates and a monthly check-in</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#contact" class="btn btn-outline btn-block" data-package="tailored">Ask for a Quote</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Assurances ── -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Why this works</div>
+          <h2>The craft of a bespoke build,<br>without the bespoke bill.</h2>
+          <p>
+            Every template is designed once, properly — then made yours. That's
+            how the price stays sane and the quality doesn't.
+          </p>
+        </div>
+        <div class="assurances">
+          <div class="assurance reveal reveal-1">
+            <div class="assurance-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/>
+              </svg>
+            </div>
+            <h3>Live in days</h3>
+            <p>The hard design work is already done. Once we have your details, most sites are live inside a week.</p>
+          </div>
+          <div class="assurance reveal reveal-2">
+            <div class="assurance-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>
+              </svg>
+            </div>
+            <h3>Beautiful on every screen</h3>
+            <p>Designed mobile-first and tested from a small phone to a wide desktop. Most of your guests are on a phone.</p>
+          </div>
+          <div class="assurance reveal reveal-3">
+            <div class="assurance-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>One price, no drip-feed</h3>
+            <p>Domain, hosting, SSL and a year of support are in the number you see. No upsells halfway through.</p>
+          </div>
+          <div class="assurance reveal reveal-4">
+            <div class="assurance-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20.5s-7.5-4.4-7.5-9.6A4.2 4.2 0 0 1 12 8.3a4.2 4.2 0 0 1 7.5 2.6c0 5.2-7.5 9.6-7.5 9.6Z"/>
+              </svg>
+            </div>
+            <h3>A real person, not a builder</h3>
+            <p>No drag-and-drop homework. You send us the details, we do the fiddly parts, you review and we ship.</p>
           </div>
         </div>
+      </div>
+    </section>
 
+    <!-- ── Templates ── -->
+    <section class="section section-deep" id="templates">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">The collection</div>
+          <h2>Two templates, deliberately.</h2>
+          <p>
+            We'd rather do two things beautifully than twenty things adequately.
+            Each one is a finished, considered design — your version just wears
+            your name.
+          </p>
+        </div>
+        <div class="showcase">
+          <article class="showcase-card reveal reveal-1">
+            <div class="showcase-frame">
+              <div class="showcase-frame-inner">
+                Sarah &amp; James
+                <span>14 · 02 · 2027</span>
+              </div>
+            </div>
+            <div class="showcase-body">
+              <h3>The Vow Suite</h3>
+              <p>Soft, editorial and unhurried — with an RSVP tracker, planning list and dreamboard hidden behind the pretty.</p>
+              <div class="showcase-tags">
+                <span class="tag">RSVP tracker</span>
+                <span class="tag">To-do list</span>
+                <span class="tag">Dreamboard</span>
+                <span class="tag">Digital invite</span>
+                <span class="tag">Gallery</span>
+              </div>
+            </div>
+          </article>
+          <article class="showcase-card reveal reveal-2">
+            <div class="showcase-frame">
+              <div class="showcase-frame-inner">
+                Northside Studio
+                <span>Now open</span>
+              </div>
+            </div>
+            <div class="showcase-body">
+              <h3>The Launchpad</h3>
+              <p>Confident and clean — built to answer the three questions every visitor has, then get them to contact you.</p>
+              <div class="showcase-tags">
+                <span class="tag">Logo</span>
+                <span class="tag">Enquiry form</span>
+                <span class="tag">WhatsApp button</span>
+                <span class="tag">Google Business</span>
+                <span class="tag">Brand sheet</span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- ── Process ── -->
     <section class="section" id="process">
       <div class="container">
-        <div class="section-header reveal" style="text-align: center;">
-          <div class="section-label" style="justify-content: center;">How It Works</div>
-          <h2>From enquiry to delivery<br>in four simple steps.</h2>
+        <div class="section-head reveal">
+          <div class="eyebrow">How it works</div>
+          <h2>Four steps, one week,<br>almost none of it yours.</h2>
         </div>
-        <div class="process-grid">
-          <div class="process-step reveal reveal-delay-1">
-            <div class="process-number">01</div>
-            <h3>Enquire</h3>
-            <p>Fill in our enquiry form or send us a message. We'll respond within 72 hours.</p>
+        <div class="steps">
+          <div class="step reveal reveal-1">
+            <h3>Choose</h3>
+            <p>Pick a template and send us a message. We'll confirm the price and what we need from you — no forms to wrestle with.</p>
           </div>
-          <div class="process-step reveal reveal-delay-2">
-            <div class="process-number">02</div>
-            <h3>Brief</h3>
-            <p>We send you a detailed brand questionnaire so we understand your business, style, and vision.</p>
+          <div class="step reveal reveal-2">
+            <h3>Tell us</h3>
+            <p>Colours, names, dates, photos and words. Send them however you like — a document, a voice note, a pile of screenshots.</p>
           </div>
-          <div class="process-step reveal reveal-delay-3">
-            <div class="process-number">03</div>
-            <h3>Design</h3>
-            <p>We craft your brand assets and share concepts with you. Revisions until you love it.</p>
+          <div class="step reveal reveal-3">
+            <h3>Review</h3>
+            <p>We build your version and send you a private preview link. You tell us what to change; we change it.</p>
           </div>
-          <div class="process-step reveal reveal-delay-4">
-            <div class="process-number">04</div>
-            <h3>Deliver</h3>
-            <p>All files delivered in every format you need, with guides to put everything to use immediately.</p>
+          <div class="step reveal reveal-4">
+            <h3>Go live</h3>
+            <p>Your domain gets pointed, everything gets tested, and we hand it over — with a walkthrough so you're never stuck.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ── Portfolio ── -->
-    <section class="section section-alt" id="portfolio">
+    <!-- ── FAQ ── -->
+    <section class="section section-deep" id="faq">
       <div class="container">
-        <div class="section-header reveal">
-          <div class="section-label">Our Work</div>
-          <h2>Built with intention.<br>Designed to stand out.</h2>
-          <p>Portfolio growing as we take on new clients. Every card below could be your brand.</p>
+        <div class="section-head centered reveal">
+          <div class="eyebrow">Questions</div>
+          <h2>The things people ask first.</h2>
         </div>
-        <div class="portfolio-filters reveal">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="logo">Logos</button>
-          <button class="filter-btn" data-filter="website">Websites</button>
-          <button class="filter-btn" data-filter="social">Social Media</button>
-          <button class="filter-btn" data-filter="print">Print</button>
-        </div>
-        <div class="portfolio-grid">
-          <div class="portfolio-item reveal reveal-delay-1" data-category="logo">
-            <div class="portfolio-item-bg"></div>
-            <div class="portfolio-placeholder-text">Your Logo Here</div>
-            <div class="portfolio-overlay">
-              <h3>Brand Identity</h3>
-              <p>Logo design + brand colours</p>
-              <span class="portfolio-tag">Logo</span>
-            </div>
-          </div>
-          <div class="portfolio-item reveal reveal-delay-2" data-category="website">
-            <div class="portfolio-item-bg"></div>
-            <div class="portfolio-placeholder-text">Your Website Here</div>
-            <div class="portfolio-overlay">
-              <h3>Landing Page</h3>
-              <p>Modern, mobile-first website</p>
-              <span class="portfolio-tag">Website</span>
-            </div>
-          </div>
-          <div class="portfolio-item reveal reveal-delay-3" data-category="social">
-            <div class="portfolio-item-bg"></div>
-            <div class="portfolio-placeholder-text">Your Social Content Here</div>
-            <div class="portfolio-overlay">
-              <h3>Social Media Kit</h3>
-              <p>Posts, stories + banners</p>
-              <span class="portfolio-tag">Social</span>
-            </div>
-          </div>
-          <div class="portfolio-item reveal reveal-delay-1" data-category="print">
-            <div class="portfolio-item-bg"></div>
-            <div class="portfolio-placeholder-text">Your Print Design Here</div>
-            <div class="portfolio-overlay">
-              <h3>Print Pack</h3>
-              <p>Business cards + flyers</p>
-              <span class="portfolio-tag">Print</span>
-            </div>
-          </div>
-          <div class="portfolio-item reveal reveal-delay-2" data-category="logo">
-            <div class="portfolio-item-bg"></div>
-            <div class="portfolio-placeholder-text">Your Brand Here</div>
-            <div class="portfolio-overlay">
-              <h3>Full Brand Package</h3>
-              <p>Gold Startup package</p>
-              <span class="portfolio-tag">Branding</span>
-            </div>
-          </div>
-          <div class="portfolio-item reveal reveal-delay-3" data-category="social">
-            <div class="portfolio-item-bg"></div>
-            <div class="portfolio-placeholder-text">Your Campaign Here</div>
-            <div class="portfolio-overlay">
-              <h3>Social Boost</h3>
-              <p>Monthly content campaign</p>
-              <span class="portfolio-tag">Social</span>
-            </div>
-          </div>
+        <div class="faq reveal">
+          <details>
+            <summary>If it's a template, will my site look like everyone else's?</summary>
+            <p>No. The structure is shared; almost nothing else is. Your colours, fonts, photos, words, section order and imagery all change — two sites built from the same template rarely read as related.</p>
+          </details>
+          <details>
+            <summary>What do you need from me to start?</summary>
+            <p>For a wedding: your names, the date, venue details, a handful of photos and a rough idea of the colours you love. For a business: what you do, who you do it for, your contact details and any existing branding. If you don't have some of it, we'll help you write it.</p>
+          </details>
+          <details>
+            <summary>Is the domain really included?</summary>
+            <p>Yes — one standard <em>.co.za</em> or <em>.com</em> domain, registered in your name, plus the first year of hosting and SSL. Premium or already-taken domains are the only exception, and we'll tell you the cost upfront.</p>
+          </details>
+          <details>
+            <summary>Can I edit the site myself afterwards?</summary>
+            <p>You can edit your content — RSVPs, the to-do list, the dreamboard and gallery are all yours to manage. For design or layout changes, send them over; small tweaks in your first year are on us.</p>
+          </details>
+          <details>
+            <summary>What happens after the first year?</summary>
+            <p>You renew the domain and hosting at cost, or we quote you a simple yearly care plan. Wedding sites are often archived into a keepsake page instead. Either way, nothing disappears without warning.</p>
+          </details>
+          <details>
+            <summary>How do payments work?</summary>
+            <p>Half to book your slot, half when the site goes live. EFT or instant payment, invoiced properly.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -426,94 +522,120 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="contact-grid">
-          <!-- Info -->
           <div class="reveal">
-            <div class="section-label">Get In Touch</div>
-            <h2>Ready to build something great?</h2>
-            <p>Fill in the form and we'll get back to you within 72 hours with a detailed quote. No obligation, no pressure.</p>
-            <div class="contact-details">
-              <div class="contact-detail">
-                <div class="contact-detail-icon">📧</div>
-                <div class="contact-detail-text">
+            <div class="eyebrow">Start a project</div>
+            <h2>Tell us what<br>you're building.</h2>
+            <p style="margin-top: 1.15rem;">
+              Send the details and we'll come back within 24 hours with a
+              straight answer on price and timing. No pressure, no sales call
+              unless you want one.
+            </p>
+            <div class="contact-lines">
+              <div class="contact-line">
+                <div class="contact-line-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+                  </svg>
+                </div>
+                <div>
                   <strong>Email</strong>
-                  <span>ideacraftmain@gmail.com</span>
+                  <a href="mailto:ideacraftmain@gmail.com">ideacraftmain@gmail.com</a>
                 </div>
               </div>
-              <div class="contact-detail">
-                <div class="contact-detail-icon">📱</div>
-                <div class="contact-detail-text">
-                  <strong>WhatsApp / Phone</strong>
-                  <span>+27 (66) 548 3946</span>
+              <div class="contact-line">
+                <div class="contact-line-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6.5 3h3l1.6 4-2 1.4a12 12 0 0 0 5.5 5.5l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.2 2 2 0 0 1 6.5 3Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>WhatsApp</strong>
+                  <a href="https://wa.me/27665483946" target="_blank" rel="noopener">+27 66 548 3946</a>
                 </div>
               </div>
-              <div class="contact-detail">
-                <div class="contact-detail-icon">📍</div>
-                <div class="contact-detail-text">
-                  <strong>Location</strong>
-                  <span>South Africa — Remote & Nationwide</span>
+              <div class="contact-line">
+                <div class="contact-line-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Based in</strong>
+                  <span>South Africa — working remotely, everywhere</span>
                 </div>
               </div>
-              <div class="contact-detail">
-                <div class="contact-detail-icon">⏱️</div>
-                <div class="contact-detail-text">
-                  <strong>Response Time</strong>
-                  <span>Within 72 hours (Monday – Saturday)</span>
+              <div class="contact-line">
+                <div class="contact-line-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.2l3.2 2"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Replies within</strong>
+                  <span>24 hours, Monday to Saturday</span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Form -->
-          <div class="contact-form reveal reveal-delay-2">
-            <form id="contactForm">
-
+          <div class="contact-card reveal reveal-2">
+            <form id="contactForm" novalidate>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="name">Your Name *</label>
-                  <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+                  <label for="name">Your name *</label>
+                  <input type="text" id="name" name="name" placeholder="Sarah Meyer" required>
                 </div>
                 <div class="form-group">
-                  <label for="business">Business Name</label>
-                  <input type="text" id="business" name="business" placeholder="Awesome Co.">
+                  <label for="org">Business or partner's name</label>
+                  <input type="text" id="org" name="org" placeholder="Northside Studio">
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label for="email">Email Address *</label>
-                  <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" placeholder="sarah@example.com" required>
                 </div>
                 <div class="form-group">
-                  <label for="phone">WhatsApp / Phone</label>
+                  <label for="phone">WhatsApp / phone</label>
                   <input type="tel" id="phone" name="phone" placeholder="+27 82 000 0000">
                 </div>
               </div>
               <div class="form-group">
-                <label for="service">Service Interested In *</label>
-                <select id="service" name="service" required>
-                  <option value="" disabled selected>Select a package or service...</option>
-                  <option value="starter">Starter Package — R2,500</option>
-                  <option value="gold-startup">Gold Startup Package — R6,500</option>
-                  <option value="platinum-launch">Platinum Launch Package — R11,500</option>
-                  <option value="social-boost">Social Boost — R2,000/month</option>
-                  <option value="brand-refresh">Brand Refresh — R3,800</option>
-                  <option value="website-only">Website Only</option>
-                  <option value="custom">Custom Package (not sure yet)</option>
+                <label for="package">What are you after? *</label>
+                <select id="package" name="package" required>
+                  <option value="" disabled selected>Choose a package…</option>
+                  <option value="The Vow Suite — R2,500">The Vow Suite — R2,500</option>
+                  <option value="The Launchpad — R4,500">The Launchpad — R4,500</option>
+                  <option value="Tailored — custom quote">Tailored — custom quote</option>
+                  <option value="Not sure yet">Not sure yet</option>
                 </select>
               </div>
               <div class="form-group">
-                <label for="message">Tell Us About Your Business *</label>
-                <textarea id="message" name="message" placeholder="What does your business do? Who are your customers? Any ideas for colours or style?" required></textarea>
+                <label for="date">Date it needs to be live</label>
+                <input type="text" id="date" name="date" placeholder="e.g. mid-March, or the wedding date">
               </div>
-              <button type="submit" class="btn btn-primary btn-lg form-submit" id="formSubmitBtn">
-                Send Enquiry →
-              </button>
+              <div class="form-group">
+                <label for="message">Tell us a bit more *</label>
+                <textarea id="message" name="message" placeholder="What's the occasion, what colours are you drawn to, and is there a site you love the look of?" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="formSubmitBtn">Send it over</button>
+              <p class="form-note">Opens your email app with everything filled in — check it, then hit send.</p>
+              <p class="form-alt">
+                Rather chat? <a href="https://wa.me/27665483946" target="_blank" rel="noopener">Message us on WhatsApp</a>
+              </p>
             </form>
-            <div id="formSuccess" style="display:none; text-align:center; padding:2.5rem 1rem;">
-              <div style="font-size:2.5rem; margin-bottom:1rem;">✅</div>
-              <h3 style="margin-bottom:0.5rem;">Enquiry Received!</h3>
-              <p>Thanks! We'll get back to you within 72 hours with your quote.</p>
-            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA band ── -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Your site could be live<br>by this time next week.</h2>
+          <p>Pick a template, send us the details, and we'll take it from there.</p>
+          <a href="#packages" class="btn btn-primary btn-lg">See the Packages</a>
         </div>
       </div>
     </section>
@@ -525,47 +647,59 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="#" class="logo">
-            <img src="images/logo_ts_dark.png" alt="IdeaCraft" class="site-logo" id="footerLogo">
+          <a href="#" class="wordmark wordmark-lg" aria-label="IdeaCraft home">
+            <span class="wordmark-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5 14.2 9.8 21.5 12l-7.3 2.2L12 21.5l-2.2-7.3L2.5 12l7.3-2.2L12 2.5Z"/>
+              </svg>
+            </span>
+            <span class="wordmark-text">Idea<em>Craft</em></span>
           </a>
-          <p>Full-service brand design studio for South African startups and growing businesses.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="#services">Logo Design</a></li>
-            <li><a href="#services">Website Design</a></li>
-            <li><a href="#services">Social Media</a></li>
-            <li><a href="#services">Flyers & Print</a></li>
-            <li><a href="#services">Business Cards</a></li>
-          </ul>
+          <p>Crafted website templates, tailored to you — for the day you'll never forget, and the business you're building.</p>
         </div>
         <div class="footer-col">
           <h4>Packages</h4>
           <ul>
-            <li><a href="#packages">Starter — R2,500</a></li>
-            <li><a href="#packages">Gold Startup — R6,500</a></li>
-            <li><a href="#packages">Platinum Launch — R11,500</a></li>
-            <li><a href="#packages">Social Boost — R2,000/mo</a></li>
-            <li><a href="#packages">Custom Quote</a></li>
+            <li><a href="#packages">The Vow Suite — R2,500</a></li>
+            <li><a href="#packages">The Launchpad — R4,500</a></li>
+            <li><a href="#packages">Tailored quote</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Contact</h4>
+          <h4>Explore</h4>
           <ul>
-            <li><a href="#contact">Get a Quote</a></li>
+            <li><a href="#templates">Templates</a></li>
+            <li><a href="#process">How it works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="#contact">Start a project</a></li>
             <li><a href="mailto:ideacraftmain@gmail.com">ideacraftmain@gmail.com</a></li>
-            <li><a href="tel:+27 (66) 548 3946">+27 (66) 548 3946</a></li>
+            <li><a href="https://wa.me/27665483946" target="_blank" rel="noopener">+27 66 548 3946</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 IdeaCraft. All rights reserved. — Made with 💚 in South Africa</span>
+        <span>© <span id="year">2026</span> IdeaCraft. Made in South Africa.</span>
         <div class="footer-social">
-          <a href="#" aria-label="Facebook">f</a>
-          <a href="#" aria-label="Instagram">✦</a>
-          <a href="#" aria-label="TikTok">♪</a>
-          <a href="#" aria-label="WhatsApp">w</a>
+          <a href="https://wa.me/27665483946" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 20.5 5 16.4A8.4 8.4 0 1 1 8.2 19.6l-4.7.9Z"/><path d="M9 9.2c.4 2.4 2.4 4.4 4.8 4.8l1-1.3 1.9.8v1.4c0 .6-.6 1.1-1.2 1a8 8 0 0 1-6.8-6.8c-.1-.6.4-1.2 1-1.2h1.4l.8 1.9-1 .9Z"/>
+            </svg>
+          </a>
+          <a href="mailto:ideacraftmain@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17" cy="7" r="1"/>
+            </svg>
+          </a>
         </div>
       </div>
     </div>
