@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IdeaCraft | Something new is on the way</title>
-  <meta name="description" content="IdeaCraft builds refined website templates and tailors them to you. Our new site is almost ready. Get in touch any time.">
+  <title>IdeaCraft | A new website is on the way</title>
+  <meta name="description" content="IdeaCraft's new website is on the way.">
   <meta name="theme-color" content="#059669">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23059669'/%3E%3Cpath d='M12 4.2 13.9 10.1 19.8 12l-5.9 1.9L12 19.8l-1.9-5.9L4.2 12l5.9-1.9L12 4.2Z' fill='%23ffffff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,11 +23,12 @@
     })();
   </script>
   <style>
-    .soon-brand { display: inline-flex; margin-bottom: 2rem; }
-    .soon-card h1 em { color: var(--emerald); }
-    .soon-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.75rem; }
-    .soon-actions .btn { margin-top: 0; }
-    .soon-note { margin: 1.75rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+    .soon { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem; }
+    .soon-inner { max-width: 640px; }
+    .soon-brand { display: inline-flex; margin-bottom: 2.5rem; }
+    .soon h1 { font-size: clamp(2.8rem, 7vw, 4.8rem); line-height: 1.05; }
+    .soon h1 em { color: var(--emerald); }
+    .soon p { margin: 1.5rem auto 0; max-width: 420px; color: var(--text-muted); }
   </style>
 </head>
 <body>
@@ -36,8 +37,8 @@
     <span class="glow-2"></span>
   </div>
 
-  <main class="slim-page">
-    <div class="slim-card soon-card">
+  <main class="soon">
+    <div class="soon-inner">
       <span class="wordmark soon-brand" aria-label="IdeaCraft">
         <span class="wordmark-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -46,17 +47,8 @@
         </span>
         <span class="wordmark-text">Idea<em>Craft</em></span>
       </span>
-
-      <h1>Something new is <em>on the way.</em></h1>
-      <p>We're putting the finishing touches on our new site. It will be back shortly.</p>
-      <p>Need a website in the meantime? We're still taking on projects. Get in touch.</p>
-
-      <div class="soon-actions">
-        <a href="https://wa.me/27665483946" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Message us on WhatsApp</a>
-        <a href="mailto:ideacraftmain@gmail.com" class="btn btn-outline btn-lg">Email us</a>
-      </div>
-
-      <p class="soon-note"><span style="white-space:nowrap">ideacraftmain@gmail.com</span> · <span style="white-space:nowrap">+27 66 548 3946</span></p>
+      <h1>A new website is<br><em>on the way.</em></h1>
+      <p>We're crafting something new. Check back soon.</p>
     </div>
   </main>
 </body>
